@@ -4,185 +4,193 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
 <meta name="theme-color" content="#e7e00d"/>
+<meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="HD2 Random"/>
 <link rel="manifest" href="manifest.json"/>
 <link rel="apple-touch-icon" href="icon-192.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
 <title>HD2 Loadout Randomizer</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Share+Tech+Mono&display=swap');
-
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --black:#1a1a1a;
-  --yellow:#e7e00d;
-  --red:#601616;
-  --beige:#ae9f8f;
-  --steel:#62657a;
-  --dark:#0f0f0f;
-  --card:#242424;
-  --border:#333;
-  --text:#e8e0cc;
+  --black:#1a1a1a;--yellow:#e7e00d;--red:#601616;
+  --beige:#ae9f8f;--steel:#62657a;--dark:#0f0f0f;
+  --card:#242424;--border:#333;--text:#e8e0cc;
 }
 html,body{height:100%;overflow:hidden;background:var(--dark);font-family:'Barlow Condensed',sans-serif;color:var(--text)}
 
 /* SPLASH */
-#splash{position:fixed;inset:0;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;transition:opacity .6s}
-#splash img{width:200px;height:200px;object-fit:cover;border-radius:50%;border:3px solid var(--yellow);margin-bottom:1.5rem}
-#splash h1{font-size:28px;font-weight:900;letter-spacing:4px;color:var(--yellow);text-transform:uppercase;text-align:center;line-height:1.1}
-#splash p{font-size:13px;color:var(--beige);letter-spacing:3px;margin-top:8px;text-align:center}
+#splash{position:fixed;inset:0;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;transition:opacity .5s}
+#splash img{width:180px;height:180px;object-fit:cover;border-radius:50%;border:3px solid var(--yellow);margin-bottom:1.2rem}
+#splash h1{font-size:26px;font-weight:900;letter-spacing:4px;color:var(--yellow);text-transform:uppercase;text-align:center}
+#splash p{font-size:12px;color:var(--beige);letter-spacing:3px;margin-top:6px}
 #splash.hide{opacity:0;pointer-events:none}
 
-/* SLIDES CONTAINER */
-#slides{position:fixed;inset:0;display:flex;transition:transform .4s cubic-bezier(.4,0,.2,1)}
-.slide{min-width:100%;height:100%;overflow-y:auto;overflow-x:hidden;padding-bottom:80px}
+/* SLIDES */
+#slides{position:fixed;inset:0;display:flex;transition:transform .38s cubic-bezier(.4,0,.2,1)}
+.slide{min-width:100%;height:100%;overflow-y:auto;overflow-x:hidden;padding-bottom:100px}
 
 /* HEADER */
-.hdr{background:var(--black);border-bottom:2px solid var(--yellow);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.hdr-logo{font-size:20px;font-weight:900;letter-spacing:3px;color:var(--yellow);text-transform:uppercase}
-.hdr-user{font-size:12px;color:var(--beige);letter-spacing:1px;cursor:pointer;display:flex;align-items:center;gap:6px}
-.hdr-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow)}
-.hdr-dot.offline{background:var(--steel)}
+.hdr{background:var(--black);border-bottom:2px solid var(--yellow);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;gap:8px}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.hdr-logo{font-size:18px;font-weight:900;letter-spacing:3px;color:var(--yellow)}
+.conn-badge{display:flex;align-items:center;gap:5px;font-size:10px;letter-spacing:1px;padding:3px 8px;border-radius:3px;border:1px solid var(--border)}
+.conn-badge.online{border-color:#44cc44;color:#44cc44;background:#001100}
+.conn-badge.offline{border-color:var(--steel);color:var(--steel);background:#1a1a1a}
+.conn-dot{width:6px;height:6px;border-radius:50%}
+.online .conn-dot{background:#44cc44}
+.offline .conn-dot{background:var(--steel)}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.hdr-user{font-size:11px;color:var(--beige);letter-spacing:1px;cursor:pointer;padding:4px 8px;border:1px solid var(--border);border-radius:3px}
+.hdr-user:hover{border-color:var(--yellow);color:var(--yellow)}
+.btn-refresh{background:transparent;border:1px solid var(--border);border-radius:3px;color:var(--steel);font-size:14px;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-refresh:hover{border-color:var(--yellow);color:var(--yellow)}
+.btn-refresh.spinning{animation:spin .6s linear}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* MISSION BANNER */
-.mission-banner{background:var(--black);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.mission-pill{font-size:11px;font-weight:700;letter-spacing:1.5px;padding:4px 10px;border-radius:3px;text-transform:uppercase}
+.mission-banner{background:var(--black);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mpill{font-size:10px;font-weight:700;letter-spacing:1.5px;padding:3px 8px;border-radius:3px;text-transform:uppercase}
 .pill-diff{background:#2a1500;border:1px solid #805000;color:#ffaa33}
 .pill-sector{background:#001530;border:1px solid #003a7a;color:#66aaff}
 .pill-faction{background:#1a0000;border:1px solid var(--red);color:#ff6666}
 .pill-na{background:#1e1e1e;border:1px solid var(--border);color:var(--steel)}
 
 /* PLAYERS GRID */
-.players-grid{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.player-card{background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.players-grid{padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.player-card{background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:border-color .2s}
 .player-card.mine{border-color:var(--yellow)}
-.player-card.connected .pc-header{border-bottom-color:var(--yellow)}
-.pc-header{background:var(--black);padding:8px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px}
-.pc-dot{width:7px;height:7px;border-radius:50%;background:var(--steel);flex-shrink:0}
+.player-card.connected .pc-hdr{border-bottom-color:#333}
+.pc-hdr{background:var(--black);padding:7px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px}
+.pc-dot{width:7px;height:7px;border-radius:50%;background:var(--steel);flex-shrink:0;transition:background .3s}
 .pc-dot.on{background:#44cc44}
-.pc-name{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--yellow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.pc-name{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--yellow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .pc-body{padding:8px 10px}
-.pc-empty{font-size:11px;color:var(--steel);letter-spacing:1px;text-align:center;padding:12px 0}
+.pc-empty{font-size:10px;color:var(--steel);letter-spacing:1px;text-align:center;padding:10px 0}
 .slot-item{margin-bottom:5px}
-.slot-lbl{font-size:9px;color:var(--steel);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1px}
-.slot-val{font-size:12px;color:var(--text);line-height:1.2;font-family:'Share Tech Mono',monospace}
+.slot-lbl{font-size:8px;color:var(--steel);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1px}
+.slot-val{font-size:11px;color:var(--text);line-height:1.2;font-family:'Share Tech Mono',monospace}
 .strat-row{display:flex;align-items:center;gap:5px;margin-bottom:3px}
-.strat-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
-.dot-red{background:#ff4444}
-.dot-blue{background:#4488ff}
-.dot-green{background:#44cc44}
-.booster-val{font-size:11px;color:var(--yellow);font-style:italic;line-height:1.2}
+.strat-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.dot-red{background:#ff4444}.dot-blue{background:#4488ff}.dot-green{background:#44cc44}
+.booster-val{font-size:10px;color:var(--yellow);font-style:italic;line-height:1.2}
 
 /* BOTTOM BAR */
-.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--black);border-top:2px solid var(--yellow);padding:10px 16px;display:flex;flex-direction:column;gap:8px;z-index:10}
-.vote-row{display:flex;align-items:center;gap:8px}
-.vote-label{font-size:11px;color:var(--beige);letter-spacing:1px;flex:1}
-.vote-bar{flex:2;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--black);border-top:2px solid var(--yellow);padding:8px 14px;z-index:10}
+.vote-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.vote-label{font-size:10px;color:var(--beige);letter-spacing:1px;flex:1}
+.vote-bar{flex:2;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
 .vote-fill{height:100%;background:var(--yellow);transition:width .3s}
 .btn-row{display:flex;gap:8px}
-.btn-rand{flex:2;padding:12px;background:var(--yellow);border:none;border-radius:5px;color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .15s}
-.btn-rand:active{transform:scale(.98);opacity:.9}
-.btn-rand:disabled{opacity:.4;cursor:not-allowed}
-.btn-vote{flex:1;padding:12px;background:transparent;border:1px solid var(--steel);border-radius:5px;color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all .15s}
+.btn-rand{flex:2;padding:11px;background:var(--yellow);border:none;border-radius:5px;color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:900;letter-spacing:3px;cursor:pointer;transition:all .15s;text-transform:uppercase}
+.btn-rand:active{transform:scale(.98)}
+.btn-rand:disabled{opacity:.35;cursor:not-allowed}
+.btn-vote{flex:1;padding:11px;background:transparent;border:1px solid var(--steel);border-radius:5px;color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all .15s}
 .btn-vote.voted{border-color:var(--yellow);color:var(--yellow)}
-.btn-vote:active{transform:scale(.98)}
+.btn-vote:disabled{opacity:.35;cursor:not-allowed}
 
-/* SCREEN 2 — CONFIG */
-.s2-header{background:var(--black);border-bottom:2px solid var(--yellow);padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
-.btn-back{background:transparent;border:1px solid var(--border);border-radius:4px;color:var(--beige);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;padding:6px 12px;cursor:pointer}
-.s2-title{font-size:18px;font-weight:900;letter-spacing:3px;color:var(--yellow);text-transform:uppercase}
-
-.user-section{padding:16px}
-.section-lbl{font-size:11px;color:var(--beige);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-left:2px;border-left:2px solid var(--yellow)}
-.user-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
-.user-btn{padding:12px 8px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;cursor:pointer;text-align:center;transition:all .15s;position:relative}
+/* SCREEN 2 */
+.s2-hdr{background:var(--black);border-bottom:2px solid var(--yellow);padding:10px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.btn-back{background:transparent;border:1px solid var(--border);border-radius:3px;color:var(--beige);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;padding:5px 10px;cursor:pointer}
+.s2-title{font-size:17px;font-weight:900;letter-spacing:3px;color:var(--yellow);text-transform:uppercase}
+.sec{padding:12px 14px}
+.sec-lbl{font-size:10px;color:var(--beige);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;border-left:2px solid var(--yellow);padding-left:8px}
+.user-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.user-btn{padding:11px 8px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;text-align:center;transition:all .15s}
 .user-btn.active{border-color:var(--yellow);color:var(--yellow);background:#1e1c00}
-.user-btn.taken{border-color:var(--red);color:var(--red);background:#1a0000;cursor:not-allowed}
-.user-btn .taken-lbl{font-size:9px;letter-spacing:1px;display:block;color:#ff6666;margin-top:2px}
-
-.wb-section{padding:0 16px 16px}
-.wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.wb-btn{padding:8px 10px;background:var(--card);border:1px solid var(--border);border-radius:4px;color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;cursor:pointer;text-align:left;transition:all .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:none;user-select:none}
-.wb-btn.active{border-color:var(--yellow);background:#1e1c00;color:var(--yellow)}
-.wb-btn.free{border-color:var(--steel);color:var(--beige);background:#1e1e1e;cursor:default}
-
-.quick-row{display:flex;gap:6px;margin-bottom:10px}
-.mini-btn{padding:5px 10px;background:var(--card);border:1px solid var(--border);border-radius:3px;color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer}
+.user-btn.taken{border-color:var(--red);color:#ff6666;background:#1a0000;cursor:not-allowed;opacity:.7}
+.wb-sec{padding:0 14px 14px}
+.quick-row{display:flex;gap:6px;margin-bottom:8px}
+.mini-btn{padding:4px 10px;background:var(--card);border:1px solid var(--border);border-radius:3px;color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer}
 .mini-btn:active{opacity:.7}
-
-.btn-save{width:100%;margin:16px 0;padding:14px;background:var(--yellow);border:none;border-radius:5px;color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;letter-spacing:3px;cursor:pointer;text-transform:uppercase}
+.wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.wb-btn{padding:7px 10px;background:var(--card);border:1px solid var(--border);border-radius:4px;color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:.5px;cursor:pointer;text-align:left;transition:all .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-btn:hover{border-color:var(--steel);color:var(--text)}
+.wb-btn.active{border-color:var(--yellow);background:#1e1c00;color:var(--yellow)}
+.wb-btn.free{border-color:var(--steel);color:var(--beige);background:#1e1e1e;cursor:default;opacity:.8}
+.btn-save{width:100%;margin:14px 0;padding:13px;background:var(--yellow);border:none;border-radius:5px;color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:900;letter-spacing:3px;cursor:pointer;text-transform:uppercase}
 .btn-save:active{opacity:.85}
+.btn-save:disabled{opacity:.4;cursor:not-allowed}
+.save-status{font-size:10px;text-align:center;letter-spacing:1px;height:14px;margin-top:-8px;margin-bottom:4px}
+.save-status.ok{color:#44cc44}.save-status.err{color:#ff4444}.save-status.saving{color:var(--beige)}
 
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;letter-spacing:2px;padding:10px 20px;border-radius:4px;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+/* TOAST */
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;letter-spacing:2px;padding:8px 18px;border-radius:4px;z-index:999;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1}
-
-.connecting{text-align:center;padding:30px;font-size:13px;color:var(--steel);letter-spacing:2px}
 </style>
 </head>
 <body>
 
-<!-- SPLASH -->
 <div id="splash">
   <img src="icon-512.png" alt="HD2" onerror="this.style.display='none'"/>
   <h1>Helldivers 2</h1>
   <p>LOADOUT RANDOMIZER</p>
 </div>
 
-<!-- SLIDES -->
 <div id="slides">
 
   <!-- SCREEN 1: MISSION -->
   <div class="slide" id="screen1">
     <div class="hdr">
-      <div class="hdr-logo">⬡ HD2</div>
-      <div class="hdr-user" id="hdr-user-btn" onclick="goToScreen2()">
-        <div class="hdr-dot offline" id="hdr-dot"></div>
-        <span id="hdr-username">Seleccionar usuario</span>
+      <div class="hdr-left">
+        <div class="hdr-logo">⬡ HD2</div>
+        <div class="conn-badge offline" id="conn-badge">
+          <div class="conn-dot"></div>
+          <span id="conn-text">OFFLINE</span>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <button class="btn-refresh" id="btn-refresh" onclick="manualRefresh()" title="Actualizar">↻</button>
+        <div class="hdr-user" onclick="goToScreen2()" id="hdr-username">Seleccionar usuario</div>
       </div>
     </div>
 
     <div class="mission-banner" id="mission-banner">
-      <span class="mission-pill pill-na">Sin misión activa</span>
+      <span class="mpill pill-na">Sin misión activa</span>
     </div>
 
     <div class="players-grid" id="players-grid">
-      <div class="connecting">Conectando con Super Tierra...</div>
+      <div style="grid-column:1/-1;text-align:center;padding:30px;font-size:12px;color:var(--steel);letter-spacing:2px">
+        Conectando con Super Tierra...
+      </div>
     </div>
 
     <div class="bottom-bar">
       <div class="vote-row">
-        <span class="vote-label" id="vote-label">Votos para re-roll: 0/0</span>
+        <span class="vote-label" id="vote-label">Re-roll: esperando votos</span>
         <div class="vote-bar"><div class="vote-fill" id="vote-fill" style="width:0%"></div></div>
       </div>
       <div class="btn-row">
         <button class="btn-rand" id="btn-rand" onclick="handleRandomize()" disabled>▶ RANDOMIZAR</button>
-        <button class="btn-vote" id="btn-vote" onclick="handleVote()">RE-ROLL</button>
+        <button class="btn-vote" id="btn-vote" onclick="handleVote()" disabled>RE-ROLL</button>
       </div>
     </div>
   </div>
 
   <!-- SCREEN 2: CONFIG -->
   <div class="slide" id="screen2">
-    <div class="s2-header">
+    <div class="s2-hdr">
       <button class="btn-back" onclick="goToScreen1()">← VOLVER</button>
       <span class="s2-title">Configurar</span>
     </div>
 
-    <div class="user-section">
-      <div class="section-lbl">Seleccionar usuario</div>
-      <div class="user-btns" id="user-btns"></div>
-
-      <div class="section-lbl">Warbonds disponibles</div>
+    <div class="sec">
+      <div class="sec-lbl">Seleccionar usuario</div>
+      <div class="user-grid" id="user-btns"></div>
+      <div class="sec-lbl">Warbonds disponibles</div>
       <div class="quick-row">
         <button class="mini-btn" onclick="selectAllWB(true)">+ TODOS</button>
         <button class="mini-btn" onclick="selectAllWB(false)">− NINGUNO</button>
       </div>
     </div>
 
-    <div class="wb-section">
+    <div class="wb-sec">
       <div class="wb-grid" id="wb-grid"></div>
-      <button class="btn-save" onclick="saveConfig()">GUARDAR Y VOLVER</button>
+      <div class="save-status" id="save-status"></div>
+      <button class="btn-save" id="btn-save" onclick="saveConfig()">GUARDAR Y VOLVER</button>
     </div>
   </div>
 
@@ -192,48 +200,42 @@ html,body{height:100%;overflow:hidden;background:var(--dark);font-family:'Barlow
 
 <script>
 // ============================================================
-// CONFIG — CAMBIA ESTOS DOS VALORES
+// CONFIG — ACTUALIZA ESTOS DOS VALORES
 // ============================================================
-const GAS_URL   = "https://script.google.com/macros/s/AKfycbxfd1_TthUbKyBxCdDXrnPu2uBzYPv0qfIgO6vZwySI0tQ6qDEJVa7iHsBDk0HSYWby/exec";
-const TOKEN     = "HD2_SUPER_EARTH_2026";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxfd1_TthUbKyBxCdDXrnPu2uBzYPv0qfIgO6vZwySI0tQ6qDEJVa7iHsBDk0HSYWby/exec";
+const TOKEN   = "HD2_SUPER_EARTH_2026";
 
 // ============================================================
-// STATE
+// CONSTANTES
 // ============================================================
 const USERS = ["Furiass01","Janio Matador","Panutch","AVGVSTVS ATROX"];
 const WARBONDS = [
   {id:"mobilize",name:"Helldivers Mobilize",free:true},
-  {id:"steeled",name:"Steeled Veterans"},
-  {id:"democratic",name:"Democratic Detonation"},
-  {id:"cutting",name:"Cutting Edge"},
-  {id:"polar",name:"Polar Patriots"},
-  {id:"viper",name:"Viper Commandos"},
-  {id:"truth",name:"Truth Enforcers"},
-  {id:"freedom_flame",name:"Freedom's Flame"},
-  {id:"chemical",name:"Chemical Agents"},
-  {id:"servants",name:"Servants of Freedom"},
-  {id:"borderline",name:"Borderline Justice"},
-  {id:"force",name:"Force of Law"},
-  {id:"masters",name:"Masters of Ceremony"},
-  {id:"urban",name:"Urban Legends"},
-  {id:"control",name:"Control Group"},
-  {id:"dust",name:"Dust Devils"},
-  {id:"python",name:"Python Commandos"},
-  {id:"redacted",name:"Redacted Regiment"},
-  {id:"siege",name:"Siege Breakers"},
-  {id:"righteous",name:"Righteous Revenants"},
-  {id:"odst",name:"Halo: ODST"},
-  {id:"entrenched",name:"Entrenched Division"},
-  {id:"exo",name:"Exo Experts"},
+  {id:"steeled",name:"Steeled Veterans"},{id:"democratic",name:"Democratic Detonation"},
+  {id:"cutting",name:"Cutting Edge"},{id:"polar",name:"Polar Patriots"},
+  {id:"viper",name:"Viper Commandos"},{id:"truth",name:"Truth Enforcers"},
+  {id:"freedom_flame",name:"Freedom's Flame"},{id:"chemical",name:"Chemical Agents"},
+  {id:"servants",name:"Servants of Freedom"},{id:"borderline",name:"Borderline Justice"},
+  {id:"force",name:"Force of Law"},{id:"masters",name:"Masters of Ceremony"},
+  {id:"urban",name:"Urban Legends"},{id:"control",name:"Control Group"},
+  {id:"dust",name:"Dust Devils"},{id:"python",name:"Python Commandos"},
+  {id:"redacted",name:"Redacted Regiment"},{id:"siege",name:"Siege Breakers"},
+  {id:"righteous",name:"Righteous Revenants"},{id:"odst",name:"Halo: ODST"},
+  {id:"entrenched",name:"Entrenched Division"},{id:"exo",name:"Exo Experts"},
 ];
 const DIFF_NAMES = ["","Trivial","Easy","Medium","Challenging","Hard","Extreme","Suicide Mission","Impossible","Helldive","Super Helldive"];
 
-let state = {
-  username: localStorage.getItem("hd2_user") || null,
-  selectedWB: new Set(JSON.parse(localStorage.getItem("hd2_wb_local")||'["mobilize"]')),
-  voted: false,
-  pollTimer: null,
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  username:     localStorage.getItem("hd2_user") || null,
+  selectedWB:   new Set(["mobilize"]),
+  voted:        false,
+  pollTimer:    null,
+  isOnline:     false,
   currentState: null,
+  lastPollOk:   0,
 };
 
 // ============================================================
@@ -246,53 +248,75 @@ window.addEventListener("load", async () => {
   buildUserBtns();
   buildWBGrid();
 
-  if (!state.username) {
-    setTimeout(() => { hideSplash(); goToScreen2(); }, 1500);
-  } else {
-    setTimeout(() => { hideSplash(); startPoll(); }, 1500);
-  }
+  // Load local WB cache
+  try {
+    const cached = JSON.parse(localStorage.getItem("hd2_wb_local") || "[]");
+    if (cached.length) { state.selectedWB = new Set(cached); state.selectedWB.add("mobilize"); }
+  } catch(e) {}
+
+  setTimeout(async () => {
+    document.getElementById("splash").classList.add("hide");
+    if (!state.username) {
+      goToScreen2();
+    } else {
+      await loadWarbondsFromServer();
+      startPoll();
+    }
+  }, 1200);
+
   window.addEventListener("beforeunload", () => {
-    if (state.username) gas("getState","GET",{action:"disconnect",user:state.username});
+    if (state.username) navigator.sendBeacon(
+      `${GAS_URL}?token=${TOKEN}&action=disconnect&user=${encodeURIComponent(state.username)}`
+    );
   });
 });
-
-function hideSplash() {
-  document.getElementById("splash").classList.add("hide");
-}
 
 // ============================================================
 // NAVIGATION
 // ============================================================
 function goToScreen2() {
   document.getElementById("slides").style.transform = "translateX(-100%)";
+  buildUserBtns();
+  updateWBGrid();
 }
 function goToScreen1() {
   document.getElementById("slides").style.transform = "translateX(0)";
 }
 
 // ============================================================
-// GAS CALLS
+// ONLINE/OFFLINE INDICATOR
 // ============================================================
-async function gas(action, method, extra={}) {
+function setOnline(val) {
+  state.isOnline = val;
+  const badge = document.getElementById("conn-badge");
+  const text  = document.getElementById("conn-text");
+  badge.className = "conn-badge " + (val ? "online" : "offline");
+  text.textContent = val ? "ONLINE" : "OFFLINE";
+}
+
+// ============================================================
+// FETCH — con timeout y retry
+// ============================================================
+async function gas(action, extra={}) {
   const params = new URLSearchParams({token:TOKEN, action, ...extra});
+  const url = `${GAS_URL}?${params}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
   try {
-    if (method === "GET") {
-      const r = await fetch(`${GAS_URL}?${params}`, {
-        method: "GET",
-        redirect: "follow",
-        mode: "cors",
-      });
-      return await r.json();
-    } else {
-      const allParams = new URLSearchParams({token:TOKEN, action, ...extra});
-      const r = await fetch(`${GAS_URL}?${allParams}`, {
-        method: "GET",
-        redirect: "follow",
-        mode: "cors",
-      });
-      return await r.json();
-    }
-  } catch(e) { return {error:e.message}; }
+    const r = await fetch(url, {
+      method: "GET",
+      redirect: "follow",
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    const text = await r.text();
+    try { return JSON.parse(text); }
+    catch(e) { return {error:"parse_error", raw: text.slice(0,200)}; }
+  } catch(e) {
+    clearTimeout(timer);
+    setOnline(false);
+    return {error: e.name === "AbortError" ? "timeout" : e.message};
+  }
 }
 
 // ============================================================
@@ -300,18 +324,30 @@ async function gas(action, method, extra={}) {
 // ============================================================
 async function poll() {
   if (state.username) {
-    await gas("ping","GET",{user:state.username});
+    await gas("ping", {user: state.username});
   }
-  const data = await gas("getState","GET");
+  const data = await gas("getState");
   if (!data.error) {
     state.currentState = data;
+    state.lastPollOk = Date.now();
+    setOnline(true);
     renderScreen1(data);
+  } else {
+    setOnline(false);
   }
 }
 
 function startPoll() {
   poll();
+  if (state.pollTimer) clearInterval(state.pollTimer);
   state.pollTimer = setInterval(poll, 3000);
+}
+
+async function manualRefresh() {
+  const btn = document.getElementById("btn-refresh");
+  btn.classList.add("spinning");
+  await poll();
+  setTimeout(() => btn.classList.remove("spinning"), 600);
 }
 
 // ============================================================
@@ -319,104 +355,80 @@ function startPoll() {
 // ============================================================
 function renderScreen1(data) {
   const {players, loadout, votes} = data;
+  const hasUser = !!state.username;
 
-  // Header
-  const dot = document.getElementById("hdr-dot");
-  const unameEl = document.getElementById("hdr-username");
-  if (state.username) {
-    const me = players.find(p => p.username === state.username);
-    dot.className = "hdr-dot" + (me ? " " : " offline");
-    unameEl.textContent = state.username;
-  } else {
-    dot.className = "hdr-dot offline";
-    unameEl.textContent = "Seleccionar usuario";
-  }
+  // Header username
+  document.getElementById("hdr-username").textContent =
+    state.username || "Seleccionar usuario";
 
   // Mission banner
   const banner = document.getElementById("mission-banner");
   if (loadout && loadout.sector) {
-    banner.innerHTML = `
-      <span class="mission-pill pill-diff">DIFICULTAD ${loadout.difficulty} — ${DIFF_NAMES[loadout.difficulty]||''}</span>
-      <span class="mission-pill pill-sector">⬡ ${loadout.sector}</span>
-      <span class="mission-pill pill-faction">${loadout.faction}</span>
-    `;
+    banner.innerHTML =
+      `<span class="mpill pill-diff">DIFICULTAD ${loadout.difficulty} — ${DIFF_NAMES[loadout.difficulty]||""}</span>` +
+      `<span class="mpill pill-sector">⬡ ${loadout.sector}</span>` +
+      `<span class="mpill pill-faction">${loadout.faction}</span>`;
   } else {
-    banner.innerHTML = `<span class="mission-pill pill-na">Sin misión activa</span>`;
+    banner.innerHTML = `<span class="mpill pill-na">Sin misión activa</span>`;
   }
 
   // Players grid
   const grid = document.getElementById("players-grid");
   grid.innerHTML = "";
-  const allSlots = ["Furiass01","Janio Matador","Panutch","AVGVSTVS ATROX"];
-  allSlots.forEach(uname => {
-    const connected = players.find(p => p.username === uname);
+  USERS.forEach(uname => {
+    const conn = players && players.find(p => p.username === uname);
     const card = document.createElement("div");
     card.className = "player-card" +
-      (connected ? " connected" : "") +
+      (conn ? " connected" : "") +
       (uname === state.username ? " mine" : "");
 
-    let bodyHTML = "";
+    let body = "";
     if (loadout && loadout.p1_username) {
-      const slot = findPlayerSlot(loadout, uname);
+      const slot = findSlot(loadout, uname);
       if (slot) {
-        bodyHTML = `
-          <div class="slot-item">
-            <div class="slot-lbl">Primaria</div>
-            <div class="slot-val">${slot.primary}</div>
-          </div>
-          <div class="slot-item">
-            <div class="slot-lbl">Secundaria</div>
-            <div class="slot-val">${slot.secondary}</div>
-          </div>
-          <div class="slot-item">
-            <div class="slot-lbl">Granada</div>
-            <div class="slot-val">${slot.grenade}</div>
-          </div>
-          <div class="slot-item">
-            <div class="slot-lbl">Estratagemas</div>
+        body = `
+          <div class="slot-item"><div class="slot-lbl">Primaria</div><div class="slot-val">${slot.primary}</div></div>
+          <div class="slot-item"><div class="slot-lbl">Secundaria</div><div class="slot-val">${slot.secondary}</div></div>
+          <div class="slot-item"><div class="slot-lbl">Granada</div><div class="slot-val">${slot.grenade}</div></div>
+          <div class="slot-item"><div class="slot-lbl">Estratagemas</div>
             ${stratRow(slot.strat1, slot.strat1_type)}
             ${stratRow(slot.strat2, slot.strat2_type)}
             ${stratRow(slot.strat3, slot.strat3_type)}
             ${stratRow(slot.strat4, slot.strat4_type)}
           </div>
-          <div class="slot-item">
-            <div class="slot-lbl">Booster</div>
-            <div class="booster-val">${slot.booster}</div>
-          </div>
+          <div class="slot-item"><div class="slot-lbl">Booster</div><div class="booster-val">${slot.booster}</div></div>
         `;
       } else {
-        bodyHTML = `<div class="pc-empty">Sin loadout asignado</div>`;
+        body = `<div class="pc-empty">Sin loadout asignado</div>`;
       }
     } else {
-      bodyHTML = `<div class="pc-empty">${connected ? "Esperando misión..." : "Desconectado"}</div>`;
+      body = `<div class="pc-empty">${conn ? "Esperando misión..." : "Desconectado"}</div>`;
     }
 
-    card.innerHTML = `
-      <div class="pc-header">
-        <div class="pc-dot ${connected ? 'on' : ''}"></div>
-        <div class="pc-name">${uname}</div>
-      </div>
-      <div class="pc-body">${bodyHTML}</div>
-    `;
+    card.innerHTML =
+      `<div class="pc-hdr"><div class="pc-dot ${conn ? "on" : ""}"></div><div class="pc-name">${uname}</div></div>` +
+      `<div class="pc-body">${body}</div>`;
     grid.appendChild(card);
   });
 
   // Votes
-  const vLabel = document.getElementById("vote-label");
-  const vFill = document.getElementById("vote-fill");
   if (votes) {
-    vLabel.textContent = `Re-roll: ${votes.voted}/${votes.needed} votos`;
-    const pct = votes.needed > 0 ? Math.round((votes.voted/votes.needed)*100) : 0;
-    vFill.style.width = Math.min(pct,100) + "%";
+    document.getElementById("vote-label").textContent =
+      `Re-roll: ${votes.voted}/${votes.needed} votos (${votes.connected} conectados)`;
+    const pct = votes.needed > 0 ? Math.min(Math.round((votes.voted/votes.needed)*100), 100) : 0;
+    document.getElementById("vote-fill").style.width = pct + "%";
   }
 
-  // Rand button
-  document.getElementById("btn-rand").disabled = !state.username;
+  // Buttons — randomize habilitado con 1+ jugadores conectados
+  const connCount = players ? players.length : 0;
+  const canRand = hasUser && connCount >= 1;
+  document.getElementById("btn-rand").disabled = !canRand;
+  document.getElementById("btn-vote").disabled = !hasUser;
 
-  // Vote button
+  // Vote button state
+  const me = players && players.find(p => p.username === state.username);
   const vBtn = document.getElementById("btn-vote");
-  const myVote = players.find(p => p.username === state.username);
-  if (myVote && myVote.vote) {
+  if (me && me.vote) {
     vBtn.classList.add("voted");
     vBtn.textContent = "VOTADO ✓";
   } else {
@@ -426,11 +438,11 @@ function renderScreen1(data) {
 }
 
 function stratRow(name, type) {
-  const dotClass = type === "strat_red" ? "dot-red" : type === "strat_blue" ? "dot-blue" : "dot-green";
-  return `<div class="strat-row"><div class="strat-dot ${dotClass}"></div><div class="slot-val">${name||''}</div></div>`;
+  const cls = type === "strat_red" ? "dot-red" : type === "strat_blue" ? "dot-blue" : "dot-green";
+  return `<div class="strat-row"><div class="strat-dot ${cls}"></div><div class="slot-val">${name||""}</div></div>`;
 }
 
-function findPlayerSlot(loadout, uname) {
+function findSlot(loadout, uname) {
   for (let i = 1; i <= 4; i++) {
     if (loadout[`p${i}_username`] === uname) {
       return {
@@ -441,10 +453,10 @@ function findPlayerSlot(loadout, uname) {
         strat2:     loadout[`p${i}_strat2`],
         strat3:     loadout[`p${i}_strat3`],
         strat4:     loadout[`p${i}_strat4`],
-        strat1_type:loadout[`p${i}_strat1_type`]||"strat_green",
-        strat2_type:loadout[`p${i}_strat2_type`]||"strat_green",
-        strat3_type:loadout[`p${i}_strat3_type`]||"strat_green",
-        strat4_type:loadout[`p${i}_strat4_type`]||"strat_green",
+        strat1_type:loadout[`p${i}_strat1_type`] || "strat_green",
+        strat2_type:loadout[`p${i}_strat2_type`] || "strat_green",
+        strat3_type:loadout[`p${i}_strat3_type`] || "strat_green",
+        strat4_type:loadout[`p${i}_strat4_type`] || "strat_green",
         booster:    loadout[`p${i}_booster`],
       };
     }
@@ -460,61 +472,69 @@ async function handleRandomize() {
   const btn = document.getElementById("btn-rand");
   btn.disabled = true;
   btn.textContent = "GENERANDO...";
-  const result = await gas("randomize","GET",{user:state.username});
-  btn.disabled = false;
+  const result = await gas("randomize", {user: state.username});
   btn.textContent = "▶ RANDOMIZAR";
-  if (result.error) showToast("Error: " + result.error);
-  else { showToast("¡LOADOUT GENERADO!"); poll(); }
+  if (result.error) {
+    showToast("Error: " + result.error);
+    btn.disabled = false;
+  } else {
+    showToast("¡LOADOUT GENERADO!");
+    await poll();
+  }
 }
 
 async function handleVote() {
   if (!state.username) { showToast("Selecciona tu usuario primero"); return; }
-  const cur = state.currentState;
-  const me = cur && cur.players ? cur.players.find(p => p.username === state.username) : null;
+  const me = state.currentState && state.currentState.players
+    ? state.currentState.players.find(p => p.username === state.username)
+    : null;
   const newVote = me ? !me.vote : true;
-  await gas("vote","GET",{user:state.username, vote:newVote.toString()});
-  poll();
+  await gas("vote", {user: state.username, vote: newVote.toString()});
+  await poll();
 }
 
 // ============================================================
-// SCREEN 2 — USER & WARBOND CONFIG
+// SCREEN 2 — USUARIO Y WARBONDS
 // ============================================================
 function buildUserBtns() {
   const c = document.getElementById("user-btns");
   c.innerHTML = "";
+  const connectedUsers = state.currentState && state.currentState.players
+    ? state.currentState.players.map(p => p.username) : [];
   USERS.forEach(u => {
+    const isMine  = u === state.username;
+    const isTaken = !isMine && connectedUsers.includes(u);
     const btn = document.createElement("button");
-    btn.className = "user-btn" + (u === state.username ? " active" : "");
-    btn.id = "ubtn-" + u.replace(/\s/g,"_");
-    btn.innerHTML = `${u}`;
-    btn.onclick = () => selectUser(u);
+    btn.className = "user-btn" + (isMine ? " active" : isTaken ? " taken" : "");
+    btn.id = "ubtn_" + u.replace(/\s+/g,"_");
+    btn.textContent = u;
+    btn.disabled = isTaken;
+    btn.onclick = isTaken ? null : () => selectUser(u);
     c.appendChild(btn);
   });
 }
 
 async function selectUser(uname) {
-  const connected = state.currentState && state.currentState.players
-    ? state.currentState.players.map(p => p.username) : [];
-  if (connected.includes(uname) && uname !== state.username) {
-    showToast("Usuario ya conectado"); return;
-  }
   if (state.username && state.username !== uname) {
-    await gas("getState","GET",{action:"disconnect", user:state.username});
+    await gas("disconnect", {user: state.username});
   }
   state.username = uname;
   localStorage.setItem("hd2_user", uname);
-  document.querySelectorAll(".user-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById("ubtn-" + uname.replace(/\s/g,"_")).classList.add("active");
-
-  // Load saved warbonds from server
-  const wb = await gas("getWarbonds","GET",{user:uname});
-  if (wb.warbonds && wb.warbonds.length > 0) {
-    state.selectedWB = new Set(wb.warbonds);
-  } else {
-    state.selectedWB = new Set(["mobilize"]);
-  }
-  updateWBGrid();
+  buildUserBtns();
+  await loadWarbondsFromServer();
   showToast("Bienvenido, " + uname);
+  if (!state.pollTimer) startPoll();
+}
+
+async function loadWarbondsFromServer() {
+  if (!state.username) return;
+  const result = await gas("getWarbonds", {user: state.username});
+  if (result.warbonds && result.warbonds.length > 0) {
+    state.selectedWB = new Set(result.warbonds);
+  }
+  state.selectedWB.add("mobilize");
+  localStorage.setItem("hd2_wb_local", JSON.stringify(Array.from(state.selectedWB)));
+  updateWBGrid();
 }
 
 function buildWBGrid() {
@@ -522,9 +542,11 @@ function buildWBGrid() {
   grid.innerHTML = "";
   WARBONDS.forEach(wb => {
     const btn = document.createElement("button");
-    btn.className = "wb-btn" + (wb.free ? " free" : (state.selectedWB.has(wb.id) ? " active" : ""));
-    btn.id = "wb-" + wb.id;
+    const isActive = wb.free || state.selectedWB.has(wb.id);
+    btn.className = "wb-btn" + (wb.free ? " free" : (isActive ? " active" : ""));
+    btn.id = "wb_" + wb.id;
     btn.textContent = (wb.free ? "★ " : "") + wb.name;
+    btn.disabled = !!wb.free;
     if (!wb.free) btn.onclick = () => toggleWB(wb.id);
     grid.appendChild(btn);
   });
@@ -532,9 +554,8 @@ function buildWBGrid() {
 
 function updateWBGrid() {
   WARBONDS.forEach(wb => {
-    const btn = document.getElementById("wb-" + wb.id);
-    if (!btn) return;
-    if (wb.free) { btn.className = "wb-btn free"; return; }
+    const btn = document.getElementById("wb_" + wb.id);
+    if (!btn || wb.free) return;
     btn.className = "wb-btn" + (state.selectedWB.has(wb.id) ? " active" : "");
   });
 }
@@ -548,18 +569,40 @@ function toggleWB(id) {
 
 function selectAllWB(val) {
   if (val) WARBONDS.forEach(wb => state.selectedWB.add(wb.id));
-  else { state.selectedWB = new Set(["mobilize"]); }
+  else state.selectedWB = new Set(["mobilize"]);
   updateWBGrid();
 }
 
 async function saveConfig() {
   if (!state.username) { showToast("Selecciona un usuario primero"); return; }
-  const wbArr = Array.from(state.selectedWB);
+  const saveBtn  = document.getElementById("btn-save");
+  const statusEl = document.getElementById("save-status");
+  saveBtn.disabled = true;
+  statusEl.className = "save-status saving";
+  statusEl.textContent = "Guardando...";
+
+  const wbArr = Array.from(state.selectedWB).filter(Boolean);
   localStorage.setItem("hd2_wb_local", JSON.stringify(wbArr));
-  await gas("saveWarbonds","GET",{user:state.username, warbonds:wbArr.join(",")});
-  showToast("¡Configuración guardada!");
-  goToScreen1();
-  if (!state.pollTimer) startPoll();
+
+  const result = await gas("saveWarbonds", {
+    user: state.username,
+    warbonds: wbArr.join(","),
+  });
+
+  saveBtn.disabled = false;
+  if (result.error) {
+    statusEl.className = "save-status err";
+    statusEl.textContent = "Error al guardar: " + result.error;
+  } else {
+    statusEl.className = "save-status ok";
+    statusEl.textContent = "✓ Guardado correctamente";
+    showToast("¡Configuración guardada!");
+    setTimeout(() => {
+      statusEl.textContent = "";
+      goToScreen1();
+      if (!state.pollTimer) startPoll();
+    }, 800);
+  }
 }
 
 // ============================================================
