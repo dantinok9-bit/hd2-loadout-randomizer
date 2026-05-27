@@ -1,0 +1,170 @@
+id,name,type,warbond,is_backpack,requires_backpack,active
+ar23_liberator,AR-23 Liberator,primary,mobilize,FALSE,FALSE,TRUE
+smg37_defender,SMG-37 Defender,primary,mobilize,FALSE,FALSE,TRUE
+sg8_punisher,SG-8 Punisher,primary,mobilize,FALSE,FALSE,TRUE
+sg8s_slugger,SG-8S Slugger,primary,mobilize,FALSE,FALSE,TRUE
+sg225_breaker,SG-225 Breaker,primary,mobilize,FALSE,FALSE,TRUE
+sg225sp_spray,SG-225SP Breaker S&P,primary,mobilize,FALSE,FALSE,TRUE
+r63_diligence,R-63 Diligence,primary,mobilize,FALSE,FALSE,TRUE
+r63cs_counter,R-63CS Diligence CS,primary,mobilize,FALSE,FALSE,TRUE
+las5_scythe,LAS-5 Scythe,primary,mobilize,FALSE,FALSE,TRUE
+ar23p_penetrator,AR-23P Lib. Penetrator,primary,mobilize,FALSE,FALSE,TRUE
+plas1_scorcher,PLAS-1 Scorcher,primary,mobilize,FALSE,FALSE,TRUE
+r2124_constitution,R-2124 Constitution,primary,mobilize,FALSE,FALSE,TRUE
+sg225ie_incendiary,SG-225IE Breaker Incendiary,primary,steeled,FALSE,FALSE,TRUE
+jar5_dominator,JAR-5 Dominator,primary,steeled,FALSE,FALSE,TRUE
+ar23c_concussive,AR-23C Lib. Concussive,primary,steeled,FALSE,FALSE,TRUE
+cb9_crossbow,CB-9 Explosive Crossbow,primary,democratic,FALSE,FALSE,TRUE
+r36_eruptor,R-36 Eruptor,primary,democratic,FALSE,FALSE,TRUE
+br14_adjudicator,BR-14 Adjudicator,primary,democratic,FALSE,FALSE,TRUE
+las16_sickle,LAS-16 Sickle,primary,cutting,FALSE,FALSE,TRUE
+sg8p_plasma,SG-8P Punisher Plasma,primary,cutting,FALSE,FALSE,TRUE
+arc12_blitzer,ARC-12 Blitzer,primary,cutting,FALSE,FALSE,TRUE
+ar61_tenderizer,AR-61 Tenderizer,primary,polar,FALSE,FALSE,TRUE
+plas101_purifier,PLAS-101 Purifier,primary,polar,FALSE,FALSE,TRUE
+smg72_pummeler,SMG-72 Pummeler,primary,polar,FALSE,FALSE,TRUE
+ar23a_carbine,AR-23A Lib. Carbine,primary,viper,FALSE,FALSE,TRUE
+smg32_reprimand,SMG-32 Reprimand,primary,truth,FALSE,FALSE,TRUE
+sg20_halt,SG-20 Halt,primary,truth,FALSE,FALSE,TRUE
+sg451_cookout,SG-451 Cookout,primary,freedom_flame,FALSE,FALSE,TRUE
+flam66_torcher,FLAM-66 Torcher,primary,freedom_flame,FALSE,FALSE,TRUE
+ar32_pacifier,AR-32 Pacifier,primary,force,FALSE,FALSE,TRUE
+r2_amendment,R-2 Amendment,primary,masters,FALSE,FALSE,TRUE
+vg70_variable,VG-70 Variable,primary,control,FALSE,FALSE,TRUE
+ar2_coyote,AR-2 Coyote,primary,dust,FALSE,FALSE,TRUE
+argl21_onetwo,AR/GL-21 One-Two,primary,python,FALSE,FALSE,TRUE
+r72_censor,R-72 Censor,primary,redacted,FALSE,FALSE,TRUE
+ar59_suppressor,AR-59 Suppressor,primary,redacted,FALSE,FALSE,TRUE
+las13_trident,LAS-13 Trident,primary,siege,FALSE,FALSE,TRUE
+sta52_assault,StA-52 Assault Rifle,primary,righteous,FALSE,FALSE,TRUE
+sta11_smg,StA-11 SMG,primary,righteous,FALSE,FALSE,TRUE
+plas39_accelerator,PLAS-39 Accelerator,primary,righteous,FALSE,FALSE,TRUE
+ma5c_assault,MA5C Assault Rifle,primary,odst,FALSE,FALSE,TRUE
+m7s_smg,M7S SMG,primary,odst,FALSE,FALSE,TRUE
+m90a_shotgun,M90A Shotgun,primary,odst,FALSE,FALSE,TRUE
+smgflam34_stoker,SMG/FLAM-34 Stoker,primary,entrenched,FALSE,FALSE,TRUE
+smg203_gallant,SMG-203 Gallant,primary,exo,FALSE,FALSE,TRUE
+las17_doubleedge,LAS-17 Double-Edge Sickle,primary,servants,FALSE,FALSE,TRUE
+p2_peacemaker,P-2 Peacemaker,secondary,mobilize,FALSE,FALSE,TRUE
+p19_redeemer,P-19 Redeemer,secondary,mobilize,FALSE,FALSE,TRUE
+las7_dagger,LAS-7 Dagger,secondary,cutting,FALSE,FALSE,TRUE
+p4_senator,P-4 Senator,secondary,steeled,FALSE,FALSE,TRUE
+p113_verdict,P-113 Verdict,secondary,polar,FALSE,FALSE,TRUE
+sg22_bushwhacker,SG-22 Bushwhacker,secondary,viper,FALSE,FALSE,TRUE
+plas15_loyalist,PLAS-15 Loyalist,secondary,truth,FALSE,FALSE,TRUE
+gp31_grenade_pistol,GP-31 Grenade Pistol,secondary,democratic,FALSE,FALSE,TRUE
+p11_stim_pistol,P-11 Stim Pistol,secondary,servants,FALSE,FALSE,TRUE
+las58_talon,LAS-58 Talon,secondary,borderline,FALSE,FALSE,TRUE
+p72_crisper,P-72 Crisper,secondary,freedom_flame,FALSE,FALSE,TRUE
+p4_ultimatum,P-4 Ultimatum,secondary,servants,FALSE,FALSE,TRUE
+cqc19_stun_lance,CQC-19 Stun Lance,secondary,force,FALSE,FALSE,TRUE
+tecra3_remote,TEC-RA3 Remote Pistol,secondary,masters,FALSE,FALSE,TRUE
+m6c_socom,M6C SOCOM Pistol,secondary,odst,FALSE,FALSE,TRUE
+p69_veto,P-69 Veto,secondary,entrenched,FALSE,FALSE,TRUE
+p33_missile,P-33 Missile Pistol,secondary,exo,FALSE,FALSE,TRUE
+p96_gunslinger,P-96 Gunslinger,secondary,dust,FALSE,FALSE,TRUE
+p55_sergeant,P-55 Sergeant,secondary,redacted,FALSE,FALSE,TRUE
+g12_he,G-12 High Explosive,grenade,mobilize,FALSE,FALSE,TRUE
+g16_impact,G-16 Impact,grenade,mobilize,FALSE,FALSE,TRUE
+g10_incendiary,G-10 Incendiary,grenade,mobilize,FALSE,FALSE,TRUE
+g6_frag,G-6 Frag,grenade,mobilize,FALSE,FALSE,TRUE
+g23_stun,G-23 Stun,grenade,cutting,FALSE,FALSE,TRUE
+g13_inc_impact,G-13 Incendiary Impact,grenade,polar,FALSE,FALSE,TRUE
+k2_knife,K-2 Throwing Knife,grenade,viper,FALSE,FALSE,TRUE
+g123_thermite,G-123 Thermite,grenade,democratic,FALSE,FALSE,TRUE
+g3_smoke,G-3 Smoke,grenade,mobilize,FALSE,FALSE,TRUE
+g_mlg35_leech,G-MLG35 Stun Leech,grenade,truth,FALSE,FALSE,TRUE
+g4_gas,G-4 Gas,grenade,chemical,FALSE,FALSE,TRUE
+g7_pineapple,G-7 Pineapple Cluster,grenade,dust,FALSE,FALSE,TRUE
+g109_thermite_smoke,G-109 Thermite Smoke,grenade,redacted,FALSE,FALSE,TRUE
+g48_giga,G-48 Giga Grenade,grenade,entrenched,FALSE,FALSE,TRUE
+g95_seeker,G-95 Seeker,grenade,servants,FALSE,FALSE,TRUE
+bmd_charge,B/MD Charge Pack,grenade,redacted,FALSE,FALSE,TRUE
+eagle_airstrike,Eagle Airstrike,strat_red,base,FALSE,FALSE,TRUE
+eagle_cluster,Eagle Cluster Bomb,strat_red,base,FALSE,FALSE,TRUE
+eagle_napalm,Eagle Napalm Strike,strat_red,base,FALSE,FALSE,TRUE
+eagle_smoke,Eagle Smoke Strike,strat_red,base,FALSE,FALSE,TRUE
+eagle_110mm,Eagle 110mm Rocket Pods,strat_red,base,FALSE,FALSE,TRUE
+eagle_500kg,Eagle 500kg Bomb,strat_red,base,FALSE,FALSE,TRUE
+orbital_gatling,Orbital Gatling Barrage,strat_red,base,FALSE,FALSE,TRUE
+orbital_airburst,Orbital Airburst Strike,strat_red,base,FALSE,FALSE,TRUE
+orbital_120mm,Orbital 120mm HE Barrage,strat_red,base,FALSE,FALSE,TRUE
+orbital_380mm,Orbital 380mm HE Barrage,strat_red,base,FALSE,FALSE,TRUE
+orbital_walking,Orbital Walking Barrage,strat_red,base,FALSE,FALSE,TRUE
+orbital_laser,Orbital Laser,strat_red,base,FALSE,FALSE,TRUE
+orbital_railcannon,Orbital Railcannon Strike,strat_red,base,FALSE,FALSE,TRUE
+orbital_precision,Orbital Precision Strike,strat_red,base,FALSE,FALSE,TRUE
+orbital_gas,Orbital Gas Strike,strat_red,chemical,FALSE,FALSE,TRUE
+eagle_gas,Eagle Gas Bombs,strat_red,chemical,FALSE,FALSE,TRUE
+eagle_napalm_barrage,Eagle Napalm Barrage,strat_red,freedom_flame,FALSE,FALSE,TRUE
+b100_hellbomb,B-100 Portable Hellbomb,strat_red,servants,FALSE,FALSE,TRUE
+ms11_solo_silo,MS-11 Solo Silo,strat_red,dust,FALSE,FALSE,TRUE
+expendable_napalm,Expendable Napalm Launcher,strat_red,dust,FALSE,FALSE,TRUE
+bmd_c4,B/MD C4 Pack,strat_red,redacted,FALSE,TRUE,TRUE
+eagle_thermite,Eagle Thermite Bombs,strat_red,entrenched,FALSE,FALSE,TRUE
+stalwart,Stalwart,strat_blue,base,FALSE,FALSE,TRUE
+anti_materiel,Anti-Materiel Rifle,strat_blue,base,FALSE,FALSE,TRUE
+grenade_launcher,Grenade Launcher,strat_blue,base,FALSE,FALSE,TRUE
+laser_cannon,Laser Cannon,strat_blue,base,FALSE,FALSE,TRUE
+arc_thrower,Arc Thrower,strat_blue,base,FALSE,FALSE,TRUE
+flamethrower,Flamethrower,strat_blue,base,FALSE,FALSE,TRUE
+hmg,Heavy Machine Gun,strat_blue,base,FALSE,FALSE,TRUE
+railgun,Railgun,strat_blue,base,FALSE,FALSE,TRUE
+quasar,Quasar Cannon,strat_blue,base,FALSE,FALSE,TRUE
+commando,Commando,strat_blue,base,FALSE,FALSE,TRUE
+autocannon,AC-8 Autocannon,strat_blue,base,FALSE,TRUE,TRUE
+recoilless,GR-8 Recoilless Rifle,strat_blue,base,FALSE,TRUE,TRUE
+spear,FAF-14 Spear,strat_blue,base,FALSE,TRUE,TRUE
+rl77_airburst,RL-77 Airburst,strat_blue,base,FALSE,TRUE,TRUE
+wasp,StA-X3 W.A.S.P. Launcher,strat_blue,base,FALSE,TRUE,TRUE
+maxigun,M-1000 Maxigun,strat_blue,python,FALSE,TRUE,TRUE
+belt_gl,GL-28 Belt-Fed GL,strat_blue,siege,FALSE,TRUE,TRUE
+cremator,B/FLAM-80 Cremator,strat_blue,entrenched,FALSE,TRUE,TRUE
+mgx42_bullet,MGX-42 Bullet Storm,strat_blue,exo,FALSE,FALSE,TRUE
+s11_speargun,S-11 Speargun,strat_blue,dust,FALSE,FALSE,TRUE
+flam_sentry,Flamethrower Sentry,strat_blue,base,FALSE,FALSE,TRUE
+gatling_sentry,Gatling Sentry,strat_blue,base,FALSE,FALSE,TRUE
+mortar_sentry,Mortar Sentry,strat_blue,base,FALSE,FALSE,TRUE
+mg_sentry,Machine Gun Sentry,strat_blue,base,FALSE,FALSE,TRUE
+rocket_sentry,Rocket Sentry,strat_blue,base,FALSE,FALSE,TRUE
+ems_mortar,EMS Mortar Sentry,strat_blue,base,FALSE,FALSE,TRUE
+at_mines,Anti-Tank Mines,strat_blue,base,FALSE,FALSE,TRUE
+inc_mines,Incendiary Mines,strat_blue,base,FALSE,FALSE,TRUE
+hmg_emplacement,E/MG-101 HMG Emplacement,strat_blue,base,FALSE,FALSE,TRUE
+spore_launcher,Spore Grenade Launcher,strat_blue,chemical,FALSE,FALSE,TRUE
+gas_gl,Gas Grenade Launcher,strat_blue,urban,FALSE,FALSE,TRUE
+slammer_turret,S-10 Slammer Turret,strat_blue,urban,FALSE,FALSE,TRUE
+exo45_patriot,EXO-45 Patriot Exosuit,strat_blue,base,FALSE,FALSE,TRUE
+exo51_lumberer,EXO-51 Lumberer,strat_blue,exo,FALSE,FALSE,TRUE
+exo55_breakthrough,EXO-55 Breakthrough,strat_blue,exo,FALSE,FALSE,TRUE
+guard_dog,AX/AR-23 Guard Dog,strat_green,base,TRUE,FALSE,TRUE
+rover,AX/LAS-5 Rover,strat_green,base,TRUE,FALSE,TRUE
+jump_pack,LIFT-850 Jump Pack,strat_green,base,TRUE,FALSE,TRUE
+shield_pack,SH-32 Shield Generator Pack,strat_green,base,TRUE,FALSE,TRUE
+supply_pack,B-1 Supply Pack,strat_green,base,TRUE,FALSE,TRUE
+ballistic_shield,SH-20 Ballistic Shield,strat_green,base,TRUE,FALSE,TRUE
+dog_breath,AX/TX-13 Dog Breath,strat_green,chemical,TRUE,FALSE,TRUE
+k9,AX/ARC-3 K-9,strat_green,force,TRUE,FALSE,TRUE
+warp_pack,LIFT-182 Warp Pack,strat_green,control,TRUE,FALSE,TRUE
+hot_dog,AX/FLAM-75 Hot Dog,strat_green,python,TRUE,FALSE,TRUE
+directional_shield,SH-51 Directional Shield,strat_green,urban,TRUE,FALSE,TRUE
+hover_pack,LIFT-860 Hover Pack,strat_green,borderline,TRUE,FALSE,TRUE
+reinforce,Reinforce,strat_green,base,FALSE,FALSE,TRUE
+resupply,Resupply,strat_green,base,FALSE,FALSE,TRUE
+sos_beacon,SOS Beacon,strat_green,base,FALSE,FALSE,TRUE
+hellbomb,Hellbomb,strat_green,base,FALSE,FALSE,TRUE
+seaf_artillery,SEAF Artillery,strat_green,base,FALSE,FALSE,TRUE
+booster_hellpod,Hellpod Space Optimization,booster,mobilize,FALSE,FALSE,TRUE
+booster_vitality,Vitality Enhancement,booster,mobilize,FALSE,FALSE,TRUE
+booster_stamina,Stamina Enhancement,booster,mobilize,FALSE,FALSE,TRUE
+booster_muscle,Muscle Enhancement,booster,mobilize,FALSE,FALSE,TRUE
+booster_localization,Localization Confusion,booster,cutting,FALSE,FALSE,TRUE
+booster_experimental,Experimental Infusion,booster,viper,FALSE,FALSE,TRUE
+booster_UAV,UAV Recon Booster,booster,base,FALSE,FALSE,TRUE
+booster_supply,Expert Extraction Pilot,booster,base,FALSE,FALSE,TRUE
+booster_flexible,Flexible Reinforcement Budget,booster,base,FALSE,FALSE,TRUE
+booster_dead_planet,Dead Planet Survey,booster,base,FALSE,FALSE,TRUE
+booster_motivational,Motivational Shocks,booster,truth,FALSE,FALSE,TRUE
+booster_seaf,SEAF Weapons Cache,booster,servants,FALSE,FALSE,TRUE
+booster_sample,Superior Packing Methodology,booster,base,FALSE,FALSE,TRUE
+booster_increased_reinforcement,Increased Reinforcement Budget,booster,base,FALSE,FALSE,TRUE

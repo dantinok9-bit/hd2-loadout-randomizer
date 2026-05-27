@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<meta name="theme-color" content="#e7e00d"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="HD2 Random"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<title>HD2 Loadout Randomizer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Share+Tech+Mono&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --black:#1a1a1a;
+  --yellow:#e7e00d;
+  --red:#601616;
+  --beige:#ae9f8f;
+  --steel:#62657a;
+  --dark:#0f0f0f;
+  --card:#242424;
+  --border:#333;
+  --text:#e8e0cc;
+}
+html,body{height:100%;overflow:hidden;background:var(--dark);font-family:'Barlow Condensed',sans-serif;color:var(--text)}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;transition:opacity .6s}
+#splash img{width:200px;height:200px;object-fit:cover;border-radius:50%;border:3px solid var(--yellow);margin-bottom:1.5rem}
+#splash h1{font-size:28px;font-weight:900;letter-spacing:4px;color:var(--yellow);text-transform:uppercase;text-align:center;line-height:1.1}
+#splash p{font-size:13px;color:var(--beige);letter-spacing:3px;margin-top:8px;text-align:center}
+#splash.hide{opacity:0;pointer-events:none}
+
+/* SLIDES CONTAINER */
+#slides{position:fixed;inset:0;display:flex;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.slide{min-width:100%;height:100%;overflow-y:auto;overflow-x:hidden;padding-bottom:80px}
+
+/* HEADER */
+.hdr{background:var(--black);border-bottom:2px solid var(--yellow);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.hdr-logo{font-size:20px;font-weight:900;letter-spacing:3px;color:var(--yellow);text-transform:uppercase}
+.hdr-user{font-size:12px;color:var(--beige);letter-spacing:1px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.hdr-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+.hdr-dot.offline{background:var(--steel)}
+
+/* MISSION BANNER */
+.mission-banner{background:var(--black);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mission-pill{font-size:11px;font-weight:700;letter-spacing:1.5px;padding:4px 10px;border-radius:3px;text-transform:uppercase}
+.pill-diff{background:#2a1500;border:1px solid #805000;color:#ffaa33}
+.pill-sector{background:#001530;border:1px solid #003a7a;color:#66aaff}
+.pill-faction{background:#1a0000;border:1px solid var(--red);color:#ff6666}
+.pill-na{background:#1e1e1e;border:1px solid var(--border);color:var(--steel)}
+
+/* PLAYERS GRID */
+.players-grid{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.player-card{background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.player-card.mine{border-color:var(--yellow)}
+.player-card.connected .pc-header{border-bottom-color:var(--yellow)}
+.pc-header{background:var(--black);padding:8px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px}
+.pc-dot{width:7px;height:7px;border-radius:50%;background:var(--steel);flex-shrink:0}
+.pc-dot.on{background:#44cc44}
+.pc-name{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--yellow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.pc-body{padding:8px 10px}
+.pc-empty{font-size:11px;color:var(--steel);letter-spacing:1px;text-align:center;padding:12px 0}
+.slot-item{margin-bottom:5px}
+.slot-lbl{font-size:9px;color:var(--steel);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1px}
+.slot-val{font-size:12px;color:var(--text);line-height:1.2;font-family:'Share Tech Mono',monospace}
+.strat-row{display:flex;align-items:center;gap:5px;margin-bottom:3px}
+.strat-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot-red{background:#ff4444}
+.dot-blue{background:#4488ff}
+.dot-green{background:#44cc44}
+.booster-val{font-size:11px;color:var(--yellow);font-style:italic;line-height:1.2}
+
+/* BOTTOM BAR */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--black);border-top:2px solid var(--yellow);padding:10px 16px;display:flex;flex-direction:column;gap:8px;z-index:10}
+.vote-row{display:flex;align-items:center;gap:8px}
+.vote-label{font-size:11px;color:var(--beige);letter-spacing:1px;flex:1}
+.vote-bar{flex:2;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.vote-fill{height:100%;background:var(--yellow);transition:width .3s}
+.btn-row{display:flex;gap:8px}
+.btn-rand{flex:2;padding:12px;background:var(--yellow);border:none;border-radius:5px;color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .15s}
+.btn-rand:active{transform:scale(.98);opacity:.9}
+.btn-rand:disabled{opacity:.4;cursor:not-allowed}
+.btn-vote{flex:1;padding:12px;background:transparent;border:1px solid var(--steel);border-radius:5px;color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all .15s}
+.btn-vote.voted{border-color:var(--yellow);color:var(--yellow)}
+.btn-vote:active{transform:scale(.98)}
+
+/* SCREEN 2 — CONFIG */
+.s2-header{background:var(--black);border-bottom:2px solid var(--yellow);padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.btn-back{background:transparent;border:1px solid var(--border);border-radius:4px;color:var(--beige);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;padding:6px 12px;cursor:pointer}
+.s2-title{font-size:18px;font-weight:900;letter-spacing:3px;color:var(--yellow);text-transform:uppercase}
+
+.user-section{padding:16px}
+.section-lbl{font-size:11px;color:var(--beige);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-left:2px;border-left:2px solid var(--yellow)}
+.user-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.user-btn{padding:12px 8px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;cursor:pointer;text-align:center;transition:all .15s;position:relative}
+.user-btn.active{border-color:var(--yellow);color:var(--yellow);background:#1e1c00}
+.user-btn.taken{border-color:var(--red);color:var(--red);background:#1a0000;cursor:not-allowed}
+.user-btn .taken-lbl{font-size:9px;letter-spacing:1px;display:block;color:#ff6666;margin-top:2px}
+
+.wb-section{padding:0 16px 16px}
+.wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wb-btn{padding:8px 10px;background:var(--card);border:1px solid var(--border);border-radius:4px;color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;cursor:pointer;text-align:left;transition:all .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:none;user-select:none}
+.wb-btn.active{border-color:var(--yellow);background:#1e1c00;color:var(--yellow)}
+.wb-btn.free{border-color:var(--steel);color:var(--beige);background:#1e1e1e;cursor:default}
+
+.quick-row{display:flex;gap:6px;margin-bottom:10px}
+.mini-btn{padding:5px 10px;background:var(--card);border:1px solid var(--border);border-radius:3px;color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer}
+.mini-btn:active{opacity:.7}
+
+.btn-save{width:100%;margin:16px 0;padding:14px;background:var(--yellow);border:none;border-radius:5px;color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;letter-spacing:3px;cursor:pointer;text-transform:uppercase}
+.btn-save:active{opacity:.85}
+
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;letter-spacing:2px;padding:10px 20px;border-radius:4px;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+
+.connecting{text-align:center;padding:30px;font-size:13px;color:var(--steel);letter-spacing:2px}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <img src="icon-512.png" alt="HD2" onerror="this.style.display='none'"/>
+  <h1>Helldivers 2</h1>
+  <p>LOADOUT RANDOMIZER</p>
+</div>
+
+<!-- SLIDES -->
+<div id="slides">
+
+  <!-- SCREEN 1: MISSION -->
+  <div class="slide" id="screen1">
+    <div class="hdr">
+      <div class="hdr-logo">⬡ HD2</div>
+      <div class="hdr-user" id="hdr-user-btn" onclick="goToScreen2()">
+        <div class="hdr-dot offline" id="hdr-dot"></div>
+        <span id="hdr-username">Seleccionar usuario</span>
+      </div>
+    </div>
+
+    <div class="mission-banner" id="mission-banner">
+      <span class="mission-pill pill-na">Sin misión activa</span>
+    </div>
+
+    <div class="players-grid" id="players-grid">
+      <div class="connecting">Conectando con Super Tierra...</div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="vote-row">
+        <span class="vote-label" id="vote-label">Votos para re-roll: 0/0</span>
+        <div class="vote-bar"><div class="vote-fill" id="vote-fill" style="width:0%"></div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-rand" id="btn-rand" onclick="handleRandomize()" disabled>▶ RANDOMIZAR</button>
+        <button class="btn-vote" id="btn-vote" onclick="handleVote()">RE-ROLL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: CONFIG -->
+  <div class="slide" id="screen2">
+    <div class="s2-header">
+      <button class="btn-back" onclick="goToScreen1()">← VOLVER</button>
+      <span class="s2-title">Configurar</span>
+    </div>
+
+    <div class="user-section">
+      <div class="section-lbl">Seleccionar usuario</div>
+      <div class="user-btns" id="user-btns"></div>
+
+      <div class="section-lbl">Warbonds disponibles</div>
+      <div class="quick-row">
+        <button class="mini-btn" onclick="selectAllWB(true)">+ TODOS</button>
+        <button class="mini-btn" onclick="selectAllWB(false)">− NINGUNO</button>
+      </div>
+    </div>
+
+    <div class="wb-section">
+      <div class="wb-grid" id="wb-grid"></div>
+      <button class="btn-save" onclick="saveConfig()">GUARDAR Y VOLVER</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// CONFIG — CAMBIA ESTOS DOS VALORES
+// ============================================================
+const GAS_URL   = "https://script.google.com/macros/s/AKfycbxfd1_TthUbKyBxCdDXrnPu2uBzYPv0qfIgO6vZwySI0tQ6qDEJVa7iHsBDk0HSYWby/exec";
+const TOKEN     = "HD2_SUPER_EARTH_2026";
+
+// ============================================================
+// STATE
+// ============================================================
+const USERS = ["Furiass01","Janio Matador","Panutch","AVGVSTVS ATROX"];
+const WARBONDS = [
+  {id:"mobilize",name:"Helldivers Mobilize",free:true},
+  {id:"steeled",name:"Steeled Veterans"},
+  {id:"democratic",name:"Democratic Detonation"},
+  {id:"cutting",name:"Cutting Edge"},
+  {id:"polar",name:"Polar Patriots"},
+  {id:"viper",name:"Viper Commandos"},
+  {id:"truth",name:"Truth Enforcers"},
+  {id:"freedom_flame",name:"Freedom's Flame"},
+  {id:"chemical",name:"Chemical Agents"},
+  {id:"servants",name:"Servants of Freedom"},
+  {id:"borderline",name:"Borderline Justice"},
+  {id:"force",name:"Force of Law"},
+  {id:"masters",name:"Masters of Ceremony"},
+  {id:"urban",name:"Urban Legends"},
+  {id:"control",name:"Control Group"},
+  {id:"dust",name:"Dust Devils"},
+  {id:"python",name:"Python Commandos"},
+  {id:"redacted",name:"Redacted Regiment"},
+  {id:"siege",name:"Siege Breakers"},
+  {id:"righteous",name:"Righteous Revenants"},
+  {id:"odst",name:"Halo: ODST"},
+  {id:"entrenched",name:"Entrenched Division"},
+  {id:"exo",name:"Exo Experts"},
+];
+const DIFF_NAMES = ["","Trivial","Easy","Medium","Challenging","Hard","Extreme","Suicide Mission","Impossible","Helldive","Super Helldive"];
+
+let state = {
+  username: localStorage.getItem("hd2_user") || null,
+  selectedWB: new Set(JSON.parse(localStorage.getItem("hd2_wb_local")||'["mobilize"]')),
+  voted: false,
+  pollTimer: null,
+  currentState: null,
+};
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener("load", async () => {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  }
+  buildUserBtns();
+  buildWBGrid();
+
+  if (!state.username) {
+    setTimeout(() => { hideSplash(); goToScreen2(); }, 1500);
+  } else {
+    setTimeout(() => { hideSplash(); startPoll(); }, 1500);
+  }
+  window.addEventListener("beforeunload", () => {
+    if (state.username) gas("getState","GET",{action:"disconnect",user:state.username});
+  });
+});
+
+function hideSplash() {
+  document.getElementById("splash").classList.add("hide");
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function goToScreen2() {
+  document.getElementById("slides").style.transform = "translateX(-100%)";
+}
+function goToScreen1() {
+  document.getElementById("slides").style.transform = "translateX(0)";
+}
+
+// ============================================================
+// GAS CALLS
+// ============================================================
+async function gas(action, method, extra={}) {
+  const params = new URLSearchParams({token:TOKEN, action, ...extra});
+  try {
+    if (method === "GET") {
+      const r = await fetch(`${GAS_URL}?${params}`);
+      return await r.json();
+    } else {
+      const r = await fetch(GAS_URL, {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({token:TOKEN, action, ...extra})
+      });
+      return await r.json();
+    }
+  } catch(e) { return {error:e.message}; }
+}
+
+// ============================================================
+// POLL
+// ============================================================
+async function poll() {
+  if (state.username) {
+    await gas("ping","GET",{user:state.username});
+  }
+  const data = await gas("getState","GET");
+  if (!data.error) {
+    state.currentState = data;
+    renderScreen1(data);
+  }
+}
+
+function startPoll() {
+  poll();
+  state.pollTimer = setInterval(poll, 3000);
+}
+
+// ============================================================
+// RENDER SCREEN 1
+// ============================================================
+function renderScreen1(data) {
+  const {players, loadout, votes} = data;
+
+  // Header
+  const dot = document.getElementById("hdr-dot");
+  const unameEl = document.getElementById("hdr-username");
+  if (state.username) {
+    const me = players.find(p => p.username === state.username);
+    dot.className = "hdr-dot" + (me ? " " : " offline");
+    unameEl.textContent = state.username;
+  } else {
+    dot.className = "hdr-dot offline";
+    unameEl.textContent = "Seleccionar usuario";
+  }
+
+  // Mission banner
+  const banner = document.getElementById("mission-banner");
+  if (loadout && loadout.sector) {
+    banner.innerHTML = `
+      <span class="mission-pill pill-diff">DIFICULTAD ${loadout.difficulty} — ${DIFF_NAMES[loadout.difficulty]||''}</span>
+      <span class="mission-pill pill-sector">⬡ ${loadout.sector}</span>
+      <span class="mission-pill pill-faction">${loadout.faction}</span>
+    `;
+  } else {
+    banner.innerHTML = `<span class="mission-pill pill-na">Sin misión activa</span>`;
+  }
+
+  // Players grid
+  const grid = document.getElementById("players-grid");
+  grid.innerHTML = "";
+  const allSlots = ["Furiass01","Janio Matador","Panutch","AVGVSTVS ATROX"];
+  allSlots.forEach(uname => {
+    const connected = players.find(p => p.username === uname);
+    const card = document.createElement("div");
+    card.className = "player-card" +
+      (connected ? " connected" : "") +
+      (uname === state.username ? " mine" : "");
+
+    let bodyHTML = "";
+    if (loadout && loadout.p1_username) {
+      const slot = findPlayerSlot(loadout, uname);
+      if (slot) {
+        bodyHTML = `
+          <div class="slot-item">
+            <div class="slot-lbl">Primaria</div>
+            <div class="slot-val">${slot.primary}</div>
+          </div>
+          <div class="slot-item">
+            <div class="slot-lbl">Secundaria</div>
+            <div class="slot-val">${slot.secondary}</div>
+          </div>
+          <div class="slot-item">
+            <div class="slot-lbl">Granada</div>
+            <div class="slot-val">${slot.grenade}</div>
+          </div>
+          <div class="slot-item">
+            <div class="slot-lbl">Estratagemas</div>
+            ${stratRow(slot.strat1, slot.strat1_type)}
+            ${stratRow(slot.strat2, slot.strat2_type)}
+            ${stratRow(slot.strat3, slot.strat3_type)}
+            ${stratRow(slot.strat4, slot.strat4_type)}
+          </div>
+          <div class="slot-item">
+            <div class="slot-lbl">Booster</div>
+            <div class="booster-val">${slot.booster}</div>
+          </div>
+        `;
+      } else {
+        bodyHTML = `<div class="pc-empty">Sin loadout asignado</div>`;
+      }
+    } else {
+      bodyHTML = `<div class="pc-empty">${connected ? "Esperando misión..." : "Desconectado"}</div>`;
+    }
+
+    card.innerHTML = `
+      <div class="pc-header">
+        <div class="pc-dot ${connected ? 'on' : ''}"></div>
+        <div class="pc-name">${uname}</div>
+      </div>
+      <div class="pc-body">${bodyHTML}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Votes
+  const vLabel = document.getElementById("vote-label");
+  const vFill = document.getElementById("vote-fill");
+  if (votes) {
+    vLabel.textContent = `Re-roll: ${votes.voted}/${votes.needed} votos`;
+    const pct = votes.needed > 0 ? Math.round((votes.voted/votes.needed)*100) : 0;
+    vFill.style.width = Math.min(pct,100) + "%";
+  }
+
+  // Rand button
+  document.getElementById("btn-rand").disabled = !state.username;
+
+  // Vote button
+  const vBtn = document.getElementById("btn-vote");
+  const myVote = players.find(p => p.username === state.username);
+  if (myVote && myVote.vote) {
+    vBtn.classList.add("voted");
+    vBtn.textContent = "VOTADO ✓";
+  } else {
+    vBtn.classList.remove("voted");
+    vBtn.textContent = "RE-ROLL";
+  }
+}
+
+function stratRow(name, type) {
+  const dotClass = type === "strat_red" ? "dot-red" : type === "strat_blue" ? "dot-blue" : "dot-green";
+  return `<div class="strat-row"><div class="strat-dot ${dotClass}"></div><div class="slot-val">${name||''}</div></div>`;
+}
+
+function findPlayerSlot(loadout, uname) {
+  for (let i = 1; i <= 4; i++) {
+    if (loadout[`p${i}_username`] === uname) {
+      return {
+        primary:    loadout[`p${i}_primary`],
+        secondary:  loadout[`p${i}_secondary`],
+        grenade:    loadout[`p${i}_grenade`],
+        strat1:     loadout[`p${i}_strat1`],
+        strat2:     loadout[`p${i}_strat2`],
+        strat3:     loadout[`p${i}_strat3`],
+        strat4:     loadout[`p${i}_strat4`],
+        strat1_type:loadout[`p${i}_strat1_type`]||"strat_green",
+        strat2_type:loadout[`p${i}_strat2_type`]||"strat_green",
+        strat3_type:loadout[`p${i}_strat3_type`]||"strat_green",
+        strat4_type:loadout[`p${i}_strat4_type`]||"strat_green",
+        booster:    loadout[`p${i}_booster`],
+      };
+    }
+  }
+  return null;
+}
+
+// ============================================================
+// RANDOMIZE & VOTE
+// ============================================================
+async function handleRandomize() {
+  if (!state.username) { showToast("Selecciona tu usuario primero"); return; }
+  const btn = document.getElementById("btn-rand");
+  btn.disabled = true;
+  btn.textContent = "GENERANDO...";
+  const result = await gas("randomize","POST",{user:state.username});
+  btn.disabled = false;
+  btn.textContent = "▶ RANDOMIZAR";
+  if (result.error) showToast("Error: " + result.error);
+  else { showToast("¡LOADOUT GENERADO!"); poll(); }
+}
+
+async function handleVote() {
+  if (!state.username) { showToast("Selecciona tu usuario primero"); return; }
+  const cur = state.currentState;
+  const me = cur && cur.players ? cur.players.find(p => p.username === state.username) : null;
+  const newVote = me ? !me.vote : true;
+  await gas("vote","POST",{user:state.username, vote:newVote.toString()});
+  poll();
+}
+
+// ============================================================
+// SCREEN 2 — USER & WARBOND CONFIG
+// ============================================================
+function buildUserBtns() {
+  const c = document.getElementById("user-btns");
+  c.innerHTML = "";
+  USERS.forEach(u => {
+    const btn = document.createElement("button");
+    btn.className = "user-btn" + (u === state.username ? " active" : "");
+    btn.id = "ubtn-" + u.replace(/\s/g,"_");
+    btn.innerHTML = `${u}`;
+    btn.onclick = () => selectUser(u);
+    c.appendChild(btn);
+  });
+}
+
+async function selectUser(uname) {
+  const connected = state.currentState && state.currentState.players
+    ? state.currentState.players.map(p => p.username) : [];
+  if (connected.includes(uname) && uname !== state.username) {
+    showToast("Usuario ya conectado"); return;
+  }
+  if (state.username && state.username !== uname) {
+    await gas("getState","GET",{action:"disconnect", user:state.username});
+  }
+  state.username = uname;
+  localStorage.setItem("hd2_user", uname);
+  document.querySelectorAll(".user-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("ubtn-" + uname.replace(/\s/g,"_")).classList.add("active");
+
+  // Load saved warbonds from server
+  const wb = await gas("getWarbonds","GET",{user:uname});
+  if (wb.warbonds && wb.warbonds.length > 0) {
+    state.selectedWB = new Set(wb.warbonds);
+  } else {
+    state.selectedWB = new Set(["mobilize"]);
+  }
+  updateWBGrid();
+  showToast("Bienvenido, " + uname);
+}
+
+function buildWBGrid() {
+  const grid = document.getElementById("wb-grid");
+  grid.innerHTML = "";
+  WARBONDS.forEach(wb => {
+    const btn = document.createElement("button");
+    btn.className = "wb-btn" + (wb.free ? " free" : (state.selectedWB.has(wb.id) ? " active" : ""));
+    btn.id = "wb-" + wb.id;
+    btn.textContent = (wb.free ? "★ " : "") + wb.name;
+    if (!wb.free) btn.onclick = () => toggleWB(wb.id);
+    grid.appendChild(btn);
+  });
+}
+
+function updateWBGrid() {
+  WARBONDS.forEach(wb => {
+    const btn = document.getElementById("wb-" + wb.id);
+    if (!btn) return;
+    if (wb.free) { btn.className = "wb-btn free"; return; }
+    btn.className = "wb-btn" + (state.selectedWB.has(wb.id) ? " active" : "");
+  });
+}
+
+function toggleWB(id) {
+  if (state.selectedWB.has(id)) state.selectedWB.delete(id);
+  else state.selectedWB.add(id);
+  state.selectedWB.add("mobilize");
+  updateWBGrid();
+}
+
+function selectAllWB(val) {
+  if (val) WARBONDS.forEach(wb => state.selectedWB.add(wb.id));
+  else { state.selectedWB = new Set(["mobilize"]); }
+  updateWBGrid();
+}
+
+async function saveConfig() {
+  if (!state.username) { showToast("Selecciona un usuario primero"); return; }
+  const wbArr = Array.from(state.selectedWB);
+  localStorage.setItem("hd2_wb_local", JSON.stringify(wbArr));
+  await gas("saveWarbonds","POST",{user:state.username, warbonds:wbArr});
+  showToast("¡Configuración guardada!");
+  goToScreen1();
+  if (!state.pollTimer) startPoll();
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2500);
+}
+</script>
+</body>
+</html>

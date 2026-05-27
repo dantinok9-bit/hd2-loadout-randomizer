@@ -1,0 +1,24 @@
+id,name,is_free,is_legendary,active
+mobilize,Helldivers Mobilize,TRUE,FALSE,TRUE
+steeled,Steeled Veterans,FALSE,FALSE,TRUE
+democratic,Democratic Detonation,FALSE,FALSE,TRUE
+cutting,Cutting Edge,FALSE,FALSE,TRUE
+polar,Polar Patriots,FALSE,FALSE,TRUE
+viper,Viper Commandos,FALSE,FALSE,TRUE
+truth,Truth Enforcers,FALSE,FALSE,TRUE
+freedom_flame,Freedom's Flame,FALSE,FALSE,TRUE
+chemical,Chemical Agents,FALSE,FALSE,TRUE
+servants,Servants of Freedom,FALSE,FALSE,TRUE
+borderline,Borderline Justice,FALSE,FALSE,TRUE
+force,Force of Law,FALSE,FALSE,TRUE
+masters,Masters of Ceremony,FALSE,FALSE,TRUE
+urban,Urban Legends,FALSE,FALSE,TRUE
+control,Control Group,FALSE,FALSE,TRUE
+dust,Dust Devils,FALSE,FALSE,TRUE
+python,Python Commandos,FALSE,FALSE,TRUE
+redacted,Redacted Regiment,FALSE,FALSE,TRUE
+siege,Siege Breakers,FALSE,FALSE,TRUE
+righteous,Righteous Revenants,FALSE,TRUE,TRUE
+odst,Halo: ODST,FALSE,TRUE,TRUE
+entrenched,Entrenched Division,FALSE,FALSE,TRUE
+exo,Exo Experts,FALSE,FALSE,TRUE
