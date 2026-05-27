@@ -136,7 +136,7 @@ html,body{height:100%;overflow:hidden;background:var(--dark);font-family:'Barlow
   <div class="slide" id="screen1">
     <div class="hdr">
       <div class="hdr-left">
-        <div class="hdr-logo">⬡ HD2</div>
+        <div class="hdr-logo">HD2</div>
         <div class="conn-badge offline" id="conn-badge">
           <div class="conn-dot"></div>
           <span id="conn-text">OFFLINE</span>
@@ -202,7 +202,7 @@ html,body{height:100%;overflow:hidden;background:var(--dark);font-family:'Barlow
 // ============================================================
 // CONFIG — ACTUALIZA ESTOS DOS VALORES
 // ============================================================
-const GAS_URL = "https://script.google.com/macros/s/AKfycbyJoc8gNhqQN0Ia7khYFxh_De1fj1mljfaDQlkSxj2LAqjdqah_7nJY2OfnKrmfY8qe/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxfd1_TthUbKyBxCdDXrnPu2uBzYPv0qfIgO6vZwySI0tQ6qDEJVa7iHsBDk0HSYWby/exec";
 const TOKEN   = "HD2_SUPER_EARTH_2026";
 
 // ============================================================
@@ -297,26 +297,40 @@ function setOnline(val) {
 // ============================================================
 // FETCH — con timeout y retry
 // ============================================================
-async function gas(action, extra={}) {
-  const params = new URLSearchParams({token:TOKEN, action, ...extra});
-  const url = `${GAS_URL}?${params}`;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
-  try {
-    const r = await fetch(url, {
-      method: "GET",
-      redirect: "follow",
-      signal: controller.signal,
-    });
-    clearTimeout(timer);
-    const text = await r.text();
-    try { return JSON.parse(text); }
-    catch(e) { return {error:"parse_error", raw: text.slice(0,200)}; }
-  } catch(e) {
-    clearTimeout(timer);
-    setOnline(false);
-    return {error: e.name === "AbortError" ? "timeout" : e.message};
-  }
+function gas(action, extra={}) {
+  return new Promise((resolve) => {
+    const cbName = "_cb_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+    const params = new URLSearchParams({token:TOKEN, action, callback:cbName, ...extra});
+    const url = `${GAS_URL}?${params}`;
+
+    const timer = setTimeout(() => {
+      cleanup();
+      setOnline(false);
+      resolve({error:"timeout"});
+    }, 10000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cbName];
+      const s = document.getElementById(cbName);
+      if (s) s.remove();
+    }
+
+    window[cbName] = (data) => {
+      cleanup();
+      resolve(data);
+    };
+
+    const script = document.createElement("script");
+    script.id = cbName;
+    script.src = url;
+    script.onerror = () => {
+      cleanup();
+      setOnline(false);
+      resolve({error:"script_error"});
+    };
+    document.head.appendChild(script);
+  });
 }
 
 // ============================================================
@@ -366,7 +380,7 @@ function renderScreen1(data) {
   if (loadout && loadout.sector) {
     banner.innerHTML =
       `<span class="mpill pill-diff">DIFICULTAD ${loadout.difficulty} — ${DIFF_NAMES[loadout.difficulty]||""}</span>` +
-      `<span class="mpill pill-sector">⬡ ${loadout.sector}</span>` +
+      `<span class="mpill pill-sector">${loadout.sector}</span>` +
       `<span class="mpill pill-faction">${loadout.faction}</span>`;
   } else {
     banner.innerHTML = `<span class="mpill pill-na">Sin misión activa</span>`;
