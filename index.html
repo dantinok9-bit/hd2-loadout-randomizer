@@ -194,7 +194,7 @@ html,body{height:100%;overflow:hidden;background:var(--dark);font-family:'Barlow
 // ============================================================
 // CONFIG — CAMBIA ESTOS DOS VALORES
 // ============================================================
-const GAS_URL   = "https://script.google.com/macros/s/AKfycbxfd1_TthUbKyBxCdDXrnPu2uBzYPv0qfIgO6vZwySI0tQ6qDEJVa7iHsBDk0HSYWby/exec";
+const GAS_URL   = "TU_URL_DE_APPS_SCRIPT_AQUI";
 const TOKEN     = "HD2_SUPER_EARTH_2026";
 
 // ============================================================
@@ -277,13 +277,18 @@ async function gas(action, method, extra={}) {
   const params = new URLSearchParams({token:TOKEN, action, ...extra});
   try {
     if (method === "GET") {
-      const r = await fetch(`${GAS_URL}?${params}`);
+      const r = await fetch(`${GAS_URL}?${params}`, {
+        method: "GET",
+        redirect: "follow",
+        mode: "cors",
+      });
       return await r.json();
     } else {
-      const r = await fetch(GAS_URL, {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body: JSON.stringify({token:TOKEN, action, ...extra})
+      const allParams = new URLSearchParams({token:TOKEN, action, ...extra});
+      const r = await fetch(`${GAS_URL}?${allParams}`, {
+        method: "GET",
+        redirect: "follow",
+        mode: "cors",
       });
       return await r.json();
     }
@@ -455,7 +460,7 @@ async function handleRandomize() {
   const btn = document.getElementById("btn-rand");
   btn.disabled = true;
   btn.textContent = "GENERANDO...";
-  const result = await gas("randomize","POST",{user:state.username});
+  const result = await gas("randomize","GET",{user:state.username});
   btn.disabled = false;
   btn.textContent = "▶ RANDOMIZAR";
   if (result.error) showToast("Error: " + result.error);
@@ -467,7 +472,7 @@ async function handleVote() {
   const cur = state.currentState;
   const me = cur && cur.players ? cur.players.find(p => p.username === state.username) : null;
   const newVote = me ? !me.vote : true;
-  await gas("vote","POST",{user:state.username, vote:newVote.toString()});
+  await gas("vote","GET",{user:state.username, vote:newVote.toString()});
   poll();
 }
 
@@ -551,7 +556,7 @@ async function saveConfig() {
   if (!state.username) { showToast("Selecciona un usuario primero"); return; }
   const wbArr = Array.from(state.selectedWB);
   localStorage.setItem("hd2_wb_local", JSON.stringify(wbArr));
-  await gas("saveWarbonds","POST",{user:state.username, warbonds:wbArr});
+  await gas("saveWarbonds","GET",{user:state.username, warbonds:wbArr.join(",")});
   showToast("¡Configuración guardada!");
   goToScreen1();
   if (!state.pollTimer) startPoll();
